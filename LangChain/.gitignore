@@ -1,0 +1,47 @@
+# Environment variables
+
+.env
+.env.*
+
+# Python
+
+**pycache**/
+*.py[cod]
+
+# Virtual environment
+
+venv/
+.venv/
+env/
+
+# Jupyter Notebook
+
+.ipynb_checkpoints/
+
+# AI/ML models and datasets
+
+models/
+data/
+*.pkl
+*.pt
+*.pth
+*.joblib
+
+# Vector databases
+
+chroma_db/
+faiss_index/
+
+# Logs
+
+*.log
+
+# IDE
+
+.vscode/
+.idea/
+
+# OS files
+
+.DS_Store
+Thumbs.db
