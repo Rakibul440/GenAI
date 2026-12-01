@@ -25,19 +25,31 @@ llm = HuggingFacePipeline.from_model_id(
 
 chat_model = ChatHuggingFace(llm=llm)
 
-# Form of asking question
-
-prompt=st.text_input("Ask your question: ",placeholder="e.g. explain AI in short")
-
 messages =[
     SystemMessage(content="You are a helpfull assistant. Be concise and clear."),
-    HumanMessage(content=prompt)
+    HumanMessage(content="Hey")
 ]
+
+
+# Form of asking question
+with st.form("add_form",clear_on_submit=True):
+    prompt=st.text_input("Ask your question: ",placeholder="e.g. explain AI in short")
+    submitted = st.form_submit_button("Ask Question")
+
+
+if submitted :
+    if prompt.strip():
+        messages =[
+            SystemMessage(content="You are a helpfull assistant. Be concise and clear."),
+            HumanMessage(content=prompt)
+        ]
+    else :
+        st.warning("Please enter your question!")
 
 response = chat_model.invoke(messages)
 
-
 # Show output
+
 
 think_match = re.search(
     r"<think>(.*?)</think>",
