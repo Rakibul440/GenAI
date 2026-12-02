@@ -1,6 +1,6 @@
 from langchain_huggingface import ChatHuggingFace, HuggingFacePipeline
 from langchain_core.messages import SystemMessage,HumanMessage
-from langchain_core.prompts import PromptTemplate  #  will help in prompt Templates
+from langchain_core.prompts import load_prompt  #  will help in prompt Templates
 import  streamlit as st
 import torch
 import re
@@ -53,31 +53,7 @@ with st.form("research_paper_form", clear_on_submit=True):
 
 
 # Prompt Templates
-prompt_template = PromptTemplate(
-    input_variables=["paper_input", "style_input", "length_input"],
-    template=f"""
-    Please summarize the research paper titled "{paper_input}" with the following
-    specifications:
-    
-    Explanation Style: {style_input}
-    Explanation Length: {length_input}
-    
-    1. Mathematical Details:
-       - Include relevant mathematical equations if present in the paper.
-       - Explain the mathematical concepts using simple, intuitive code snippets
-         where applicable.
-    
-    2. Analogies:
-       - Use relatable analogies to simplify complex ideas.
-    
-    If certain information is not available in the paper, respond with:
-    "Insufficient information available" instead of guessing.
-    
-    Ensure the summary is clear, accurate, and aligned with the provided
-    style and length.
-    """,
-    validate_template=True
-)
+prompt_template = load_prompt("prompts.json")
 
 prompt = prompt_template.invoke({
     "paper_input": paper_options,
