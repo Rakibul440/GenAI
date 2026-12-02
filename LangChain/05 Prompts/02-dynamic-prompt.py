@@ -75,7 +75,8 @@ prompt_template = PromptTemplate(
     
     Ensure the summary is clear, accurate, and aligned with the provided
     style and length.
-    """
+    """,
+    validate_template=True
 )
 
 prompt = prompt_template.invoke({
